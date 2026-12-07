@@ -2,13 +2,15 @@
 Associação entre Doenca_Cardiaca (1 = presente, 0 = ausente) e as outras 13
 variáveis da base heart.csv.
 
-Como executar, a partir da pasta deste script:
-    .venv\\Scripts\\python.exe analise_heart.py
+Como executar, a partir da pasta principal do projeto:
+    .venv\\Scripts\\python.exe analise.py
 
-Saídas: resultados/tabelas.xlsx (uma tabela por aba) e graficos/*.png (300 dpi).
+Saídas: outputs/tabelas/tabelas.xlsx (uma tabela por aba) e outputs/figuras/*.png (300 dpi).
+Ao final, executa também graficos_extras.py e tabelas_artigo.py.
 Os dados não são alterados.
 """
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -39,10 +41,10 @@ sys.stdout.reconfigure(encoding="utf-8")
 # ---------------------------------------------------------------------------
 # Configuração
 # ---------------------------------------------------------------------------
-PASTA = Path(__file__).parent  # caminhos relativos à pasta do script
-ARQ_DADOS = PASTA / "heart.csv"
-ARQ_SAIDA = PASTA / "resultados" / "tabelas.xlsx"
-PASTA_GRAFICOS = PASTA / "graficos"
+RAIZ = Path(__file__).resolve().parent  # pasta principal do projeto
+ARQ_DADOS = RAIZ / "dados" / "heart.csv"
+ARQ_SAIDA = RAIZ / "outputs" / "tabelas" / "tabelas.xlsx"
+PASTA_GRAFICOS = RAIZ / "outputs" / "figuras"
 
 ALFA = 0.05
 SEMENTE = 42
@@ -52,7 +54,7 @@ DESFECHO = "Doenca_Cardiaca"
 NUMERICAS = ["Idade", "Pressao_Repouso", "Colesterol", "FC_Maxima", "Depressao_ST"]
 CONTAGEM = "Vasos_Coloridos"
 
-# Nomes das categorias, conforme Dicionario_de_Variaveis.md
+# Nomes das categorias, conforme dados/Dicionario_de_Variaveis.md
 CATEGORIAS = {
     "Sexo": {0: "Feminino", 1: "Masculino"},
     "Tipo_Dor_Peito": {0: "Angina típica", 1: "Angina atípica",
@@ -282,7 +284,7 @@ def formato(coluna):
     return "0.00"
 
 
-ARQ_SAIDA.parent.mkdir(exist_ok=True)
+ARQ_SAIDA.parent.mkdir(parents=True, exist_ok=True)
 with pd.ExcelWriter(ARQ_SAIDA, engine="openpyxl") as escritor:
     for aba, tabela in ABAS.items():
         tabela.to_excel(escritor, sheet_name=aba, index=False)
@@ -337,7 +339,7 @@ EIXO_VIRGULA = FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",").replace("-"
 
 
 def salvar(fig, nome):
-    PASTA_GRAFICOS.mkdir(exist_ok=True)
+    PASTA_GRAFICOS.mkdir(parents=True, exist_ok=True)
     fig.savefig(PASTA_GRAFICOS / nome, dpi=300, bbox_inches="tight",
                 pad_inches=0.15, facecolor="white")
     plt.close(fig)
@@ -372,7 +374,7 @@ eixos.flat[-1].text(0.5, 0.5, "Caixa: 1º ao 3º quartil\nLinha branca: mediana\
                     transform=eixos.flat[-1].transAxes)
 fig.suptitle("Variáveis numéricas segundo a presença de doença cardíaca",
              fontsize=14, fontweight="bold")
-salvar(fig, "1_boxplots_numericas.png")
+salvar(fig, "01_boxplots_numericas.png")
 
 # Gráfico 2: % com doença em cada categoria
 tab_pct = pd.concat([tab_categoricas, tab_vasos.rename(
@@ -404,7 +406,7 @@ fig.legend(handles=[Patch(color=LARANJA, label="% com doença na categoria (n = 
            loc="outside lower center", ncols=2, frameon=False)
 fig.suptitle("Percentual de pacientes com doença cardíaca por categoria",
              fontsize=14, fontweight="bold")
-salvar(fig, "2_percentual_doenca_categorias.png")
+salvar(fig, "02_percentual_doenca_categorias.png")
 
 # Gráfico 3: correlações ponto-bisserial e de Spearman, com sinal
 corr = pd.concat([
@@ -430,7 +432,7 @@ fig.legend(handles=[Patch(color=LARANJA, label="Positiva: valores maiores com do
            loc="outside lower center", ncols=2, frameon=False)
 fig.suptitle("Correlação das variáveis numéricas com doença cardíaca",
              fontsize=13, fontweight="bold")
-salvar(fig, "3_correlacoes.png")
+salvar(fig, "03_correlacoes.png")
 
 # Gráfico 4: V de Cramér (separado, pois não é comparável às correlações)
 cramer = tab_cat_testes.sort_values("V de Cramér")
@@ -446,7 +448,7 @@ ax.set_xlabel("V de Cramér (0 = sem associação; 1 = associação máxima)\n"
 ax.grid(axis="x")
 fig.suptitle("Força da associação das variáveis categóricas com doença cardíaca",
              fontsize=13, fontweight="bold")
-salvar(fig, "4_v_de_cramer.png")
+salvar(fig, "04_v_de_cramer.png")
 
 # Gráfico 5: forest plot dos odds ratios ajustados
 forest = tab_logistica.sort_values("OR ajustado", ignore_index=True)
@@ -483,7 +485,7 @@ fig.legend(handles=[
     loc="outside lower center", ncols=3, frameon=False)
 fig.suptitle("Odds ratios ajustados para doença cardíaca (regressão logística)",
              fontsize=13, fontweight="bold")
-salvar(fig, "5_forest_plot_odds_ratios.png")
+salvar(fig, "05_forest_plot_odds_ratios.png")
 
 # Gráfico 6: curva ROC. Cada paciente é previsto pelo modelo que não o usou no
 # ajuste; as previsões das 10 partes (as mesmas da AUC acima) são reunidas.
@@ -504,7 +506,7 @@ ax.legend(loc="lower right", framealpha=1, edgecolor=GRADE,
                 f"(DP {virgula(aucs.std(ddof=1), 3)})")
 fig.suptitle("Curva ROC com validação cruzada de 10 partes",
              fontsize=13, fontweight="bold")
-salvar(fig, "6_curva_roc.png")
+salvar(fig, "06_curva_roc.png")
 
 # ---------------------------------------------------------------------------
 # Resultados no terminal
@@ -514,5 +516,13 @@ for aba, tabela in ABAS.items():
     if aba != "Notas":
         print(f"\n=== {aba} ===")
         print(tabela.to_string(index=False, float_format=lambda v: f"{v:.4g}"))
-print(f"\nTabelas salvas em: {ARQ_SAIDA.relative_to(PASTA)}")
-print(f"Gráficos salvos em: {PASTA_GRAFICOS.relative_to(PASTA)}")
+print(f"\nTabelas salvas em: {ARQ_SAIDA.relative_to(RAIZ).as_posix()}")
+print(f"Gráficos salvos em: {PASTA_GRAFICOS.relative_to(RAIZ).as_posix()}")
+
+# ---------------------------------------------------------------------------
+# Gráficos complementares e tabelas em PNG
+# ---------------------------------------------------------------------------
+sys.stdout.flush()
+for script in ("graficos_extras.py", "tabelas_artigo.py"):
+    print(f"\nExecutando {script}", flush=True)
+    subprocess.run([sys.executable, str(RAIZ / script)], check=True)

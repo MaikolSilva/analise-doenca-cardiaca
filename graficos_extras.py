@@ -1,10 +1,10 @@
 """
-Gráficos complementares da base heart.csv (os principais estão em analise_heart.py).
+Gráficos complementares da base heart.csv (os principais estão em analise.py).
 
-Como executar, a partir da pasta deste script:
+Como executar, a partir da pasta principal do projeto:
     .venv\\Scripts\\python.exe graficos_extras.py
 
-Saída: graficos/7 a 12 (PNG, 300 dpi). Os dados não são alterados.
+Saída: outputs/figuras, gráficos 07 a 12 (PNG, 300 dpi). Os dados não são alterados.
 """
 
 import sys
@@ -28,9 +28,9 @@ from statsmodels.stats.proportion import proportion_confint
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-PASTA = Path(__file__).parent
-PASTA_GRAFICOS = PASTA / "graficos"
-SEMENTE = 42  # a mesma de analise_heart.py
+RAIZ = Path(__file__).resolve().parent  # pasta principal do projeto
+PASTA_GRAFICOS = RAIZ / "outputs" / "figuras"
+SEMENTE = 42  # a mesma de analise.py
 
 # Paleta Okabe-Ito, distinguível por daltônicos
 AZUL, LARANJA = "#0072B2", "#D55E00"
@@ -60,7 +60,7 @@ CATEGORIAS = {
     "Vasos_Coloridos": ("Nº de vasos coloridos", {i: str(i) for i in range(4)}),
 }
 
-df = pd.read_csv(PASTA / "heart.csv")
+df = pd.read_csv(RAIZ / "dados" / "heart.csv")
 y = df["Doenca_Cardiaca"]
 sem, com = df[y == 0], df[y == 1]
 N_SEM, N_COM = f"Sem doença (n = {len(sem)})", f"Com doença (n = {len(com)})"
@@ -76,7 +76,7 @@ EIXO_VIRGULA = FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",").replace("-"
 
 def salvar(fig, titulo, nome):
     fig.suptitle(titulo, fontsize=13, fontweight="bold")
-    PASTA_GRAFICOS.mkdir(exist_ok=True)
+    PASTA_GRAFICOS.mkdir(parents=True, exist_ok=True)
     fig.savefig(PASTA_GRAFICOS / nome, dpi=300, bbox_inches="tight",
                 pad_inches=0.15, facecolor="white")
     plt.close(fig)
@@ -105,7 +105,7 @@ eixos.flat[-1].legend(handles=[
     Line2D([], [], color=CINZA, marker="o", markersize=4, linestyle="", label="Um paciente")],
     title="Doença cardíaca", loc="center", frameon=False, fontsize=11, title_fontsize=11)
 salvar(fig, "Distribuição das variáveis numéricas, com todos os pacientes",
-       "7_violinos_numericas.png")
+       "07_violinos_numericas.png")
 
 # 8. Barras empilhadas de 100% (alternativa às barras de %)
 fig, ax = plt.subplots(figsize=(10, 11), layout="constrained")
@@ -137,7 +137,7 @@ fig.legend(handles=[Patch(color=LARANJA, label="Com doença"),
                     Patch(color=AZUL, label="Sem doença")],
            loc="outside lower center", ncols=2, frameon=False)
 salvar(fig, "Pacientes com e sem doença cardíaca em cada categoria",
-       "8_barras_empilhadas.png")
+       "08_barras_empilhadas.png")
 
 # 9. Mapa de calor: correlações de Spearman entre numéricas, vasos e doença
 rotulos = {v: r for v, (r, _) in NUMERICAS.items()} | {
@@ -159,7 +159,7 @@ ax.spines[:].set_visible(False)
 barra = fig.colorbar(imagem, shrink=0.8, format=EIXO_VIRGULA)
 barra.set_label("Correlação de Spearman (azul: negativa; laranja: positiva)")
 barra.outline.set_visible(False)
-salvar(fig, "Correlações entre as variáveis numéricas e a doença", "9_mapa_calor.png")
+salvar(fig, "Correlações entre as variáveis numéricas e a doença", "09_mapa_calor.png")
 
 # 10. % com doença por faixa etária e sexo, com IC 95% de Wilson
 faixas = pd.cut(df["Idade"], [0, 49, 59, 120], labels=["Até 49 anos", "50 a 59 anos",
@@ -233,4 +233,4 @@ ax.grid()
 fig.legend(loc="outside lower center", ncols=2, frameon=False)
 salvar(fig, "Calibração do modelo (validação cruzada)", "12_calibracao.png")
 
-print("Gráficos salvos em: graficos")
+print("Gráficos salvos em: outputs/figuras")

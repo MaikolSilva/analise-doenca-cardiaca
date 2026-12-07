@@ -5,7 +5,7 @@
 - **Base:** Heart Disease, subconjunto Cleveland, UCI Machine Learning Repository.
 - **Endereço:** <https://archive.ics.uci.edu/dataset/45/heart+disease>
 - **Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Permite compartilhar e adaptar, com citação da fonte.
-- **Privacidade:** `heart.csv` não tem nomes, documentos nem outros identificadores diretos.
+- **Privacidade:** `dados/heart.csv` não tem nomes, documentos nem outros identificadores diretos.
 
 **Como citar:**
 
@@ -13,7 +13,7 @@
 
 ## Versão usada
 
-`heart.csv` é uma versão adaptada, distribuída como material de um curso de extensão da PUCRS. Em relação ao original, tem nomes de colunas em português, categorias recodificadas e desfecho com dois valores. As variáveis estão descritas em [Dicionario_de_Variaveis.md](../Dicionario_de_Variaveis.md).
+`dados/heart.csv` é uma versão adaptada, distribuída como material de um curso de extensão da PUCRS. Em relação ao original, tem nomes de colunas em português, categorias recodificadas e desfecho com dois valores. As variáveis estão descritas em [Dicionario_de_Variaveis.md](../dados/Dicionario_de_Variaveis.md).
 
 ## Observações
 

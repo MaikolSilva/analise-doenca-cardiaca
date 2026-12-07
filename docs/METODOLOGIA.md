@@ -4,7 +4,7 @@ Estudo transversal com dados secundários. Desfecho: `Doenca_Cardiaca` (1 = pres
 
 ## Conferência dos dados
 
-O `analise_heart.py` interrompe a execução se a base não tiver 302 linhas, 14 colunas, nenhum valor ausente e 138 pacientes com doença. Nenhum dado é alterado ou removido.
+O `analise.py` interrompe a execução se a base não tiver 302 linhas, 14 colunas, nenhum valor ausente e 138 pacientes com doença. Nenhum dado é alterado ou removido.
 
 ## Análise de cada variável
 

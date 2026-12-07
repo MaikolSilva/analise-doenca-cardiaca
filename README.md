@@ -20,7 +20,7 @@ Análise estatística da base *Heart Disease* (Cleveland, UCI), com 302 paciente
 | Colesterol (+10 mg/dL) | 1,06 | 1,00 a 1,13 |
 | Frequência cardíaca máxima (+10 bpm) | 0,74 | 0,63 a 0,88 |
 
-![Odds ratios ajustados, com intervalos de confiança de 95%](graficos/5_forest_plot_odds_ratios.png)
+![Odds ratios ajustados, com intervalos de confiança de 95%](outputs/figuras/05_forest_plot_odds_ratios.png)
 
 ## Como executar
 
@@ -31,9 +31,7 @@ Requer Python 3.13 (versão testada: 3.13.7, no Windows 11). Abra o terminal na 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe analise_heart.py
-.\.venv\Scripts\python.exe graficos_extras.py
-.\.venv\Scripts\python.exe tabelas_artigo.py
+.\.venv\Scripts\python.exe analise.py
 ```
 
 **Linux ou macOS** (não testado)
@@ -41,25 +39,23 @@ py -m venv .venv
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python analise_heart.py
-.venv/bin/python graficos_extras.py
-.venv/bin/python tabelas_artigo.py
+.venv/bin/python analise.py
 ```
 
-Execute `analise_heart.py` primeiro: `tabelas_artigo.py` usa a planilha que ele gera. Feche `resultados/tabelas.xlsx` no Excel antes de rodar.
+O `analise.py` gera todos os resultados, gráficos e tabelas na pasta `outputs`. Feche `outputs/tabelas/tabelas.xlsx` no Excel antes de rodar.
 
 ## Estrutura
 
 | Caminho | Conteúdo |
 |-|-|
-| `heart.csv` | Dados usados na análise |
-| `Dicionario_de_Variaveis.md` | Significado das variáveis e dos códigos |
-| `analise_heart.py` | Testes, regressão, planilha e gráficos 1 a 6 |
+| `dados/heart.csv` | Dados usados na análise |
+| `dados/Dicionario_de_Variaveis.md` | Significado das variáveis e dos códigos |
+| `analise.py` | Script principal: testes, regressão, planilha e gráficos 1 a 6. Executa também os dois scripts abaixo |
 | `graficos_extras.py` | Gráficos 7 a 12 |
 | `tabelas_artigo.py` | Tabelas em PNG, em formato de artigo |
-| `resultados/tabelas.xlsx` | Resultados, uma tabela por aba |
-| `graficos/` | 12 gráficos (PNG, 300 dpi) |
-| `tabelas_png/` | 6 tabelas (PNG, 600 dpi) |
+| `outputs/tabelas/tabelas.xlsx` | Resultados, uma tabela por aba |
+| `outputs/figuras/` | 12 gráficos (PNG, 300 dpi) |
+| `outputs/tabelas/*.png` | 6 tabelas (PNG, 600 dpi) |
 | `docs/METODOLOGIA.md` | Métodos estatísticos e limitações |
 | `docs/DADOS.md` | Origem, licença e observações sobre os dados |
 

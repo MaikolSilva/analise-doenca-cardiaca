@@ -1,11 +1,11 @@
 """
 Tabelas em PNG para artigo científico, no estilo de três linhas (sem linhas verticais).
 
-Lê resultados/tabelas.xlsx, portanto execute antes o analise_heart.py:
-    .venv\\Scripts\\python.exe analise_heart.py
+Lê outputs/tabelas/tabelas.xlsx, portanto execute antes o analise.py:
+    .venv\\Scripts\\python.exe analise.py
     .venv\\Scripts\\python.exe tabelas_artigo.py
 
-Saída: tabelas_png/*.png, com 17 cm de largura e 600 dpi (inserir em 100%).
+Saída: outputs/tabelas/*.png, com 17 cm de largura e 600 dpi (inserir em 100%).
 """
 
 import sys
@@ -19,8 +19,8 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 sys.stdout.reconfigure(encoding="utf-8")
-PASTA = Path(__file__).parent
-SAIDA = PASTA / "tabelas_png"
+RAIZ = Path(__file__).resolve().parent  # pasta principal do projeto
+SAIDA = RAIZ / "outputs" / "tabelas"
 LARGURA = 17 / 2.54  # 17 cm em polegadas
 DPI = 600
 CORPO, NOTA = 8.5, 7.5  # tamanhos de fonte em pontos
@@ -29,7 +29,7 @@ MARGEM, RECUO, FOLGA = 0.04, 0.14, 0.10
 plt.rcParams.update({"font.family": "serif",
                      "font.serif": ["Times New Roman", "DejaVu Serif"]})
 
-abas = pd.read_excel(PASTA / "resultados" / "tabelas.xlsx", sheet_name=None)
+abas = pd.read_excel(SAIDA / "tabelas.xlsx", sheet_name=None)
 COM, SEM = "Com doença (n=138)", "Sem doença (n=164)"
 CAB_COM, CAB_SEM = "Com doença\n(n = 138)", "Sem doença\n(n = 164)"
 ROTULOS = {
@@ -158,7 +158,7 @@ def tabela(arquivo, titulo, cabecalho, linhas, notas, grupos=()):
     for parte in linhas_nota:
         ax.text(MARGEM, y + ALT_NOTA / 2, parte, fontsize=NOTA, va="center_baseline")
         y += ALT_NOTA
-    SAIDA.mkdir(exist_ok=True)
+    SAIDA.mkdir(parents=True, exist_ok=True)
     fig.savefig(SAIDA / arquivo, dpi=DPI)
     plt.close(fig)
     print(f"{arquivo}: 17,0 x {num(altura * 2.54, 1)} cm")
