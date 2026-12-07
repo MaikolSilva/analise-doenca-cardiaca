@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Se usar este projeto, cite-o conforme os dados abaixo."
+title: "Fatores associados à doença cardíaca: análise em Python"
+type: software
+authors:
+  - family-names: "Luz"
+    given-names: "Maikol"
+version: "1.0.0"
+date-released: "2026-12-07"
+license: MIT
+repository-code: "https://github.com/MaikolSilva/analise-doenca-cardiaca"

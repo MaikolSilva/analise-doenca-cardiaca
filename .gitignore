@@ -1,0 +1,15 @@
+# Ambiente virtual e arquivos temporários
+.venv/
+__pycache__/
+*.pyc
+~$*
+.claude/
+
+# Rascunho do artigo: não publicar antes da submissão à revista.
+# O artigo_word.py contém o texto completo. Para publicar, apague estas linhas.
+artigo_word.py
+artigo_*.docx
+
+# Material do curso, repetido em outros formatos (o .docx traz o nome de terceiros)
+Dicionario_de_Variaveis.docx
+heart.xlsx
